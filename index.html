@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Doruq Launcher — Oyna.doruqmc.site</title>
-  <meta name="description" content="DoruqMC (Oyna.doruqmc.site) için özel Minecraft 1.21.11 başlatıcısı. Doğrudan sunucu bağlantısı, oyun içi Ş menüsü, Modrinth mağazası ve otomatik Java 21 kurulumu." />
+  <meta name="description" content="DoruqMC (Oyna.doruqmc.site) Windows (.exe) ve Android (.apk) Minecraft 1.21.11 başlatıcısı. Çoklu dil desteği, doğrudan bağlantı ve Modrinth mağazası." />
   <meta name="theme-color" content="#050506" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="stylesheet" href="styles.css" />
@@ -33,19 +33,28 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#ozellikler">Özellikler</a>
-        <a href="#icerik">Modlar</a>
-        <a href="#kurulum">Kurulum</a>
-        <a href="#sss">SSS</a>
+        <a href="#ozellikler" data-w18n="navFeatures">Özellikler</a>
+        <a href="#icerik" data-w18n="navMods">Modlar</a>
+        <a href="#kurulum" data-w18n="navSetup">Kurulum</a>
+        <a href="#sss" data-w18n="navFaq">SSS</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="server-pill" id="navCopyIp" title="Sunucu adresini kopyala">
+        <button class="server-pill" id="navCopyIp" title="Oyna.doruqmc.site">
           <span class="live-dot" id="navLiveDot"></span>
           <span class="mono-text">Oyna.doruqmc.site</span>
           <span class="pill-count" id="navPlayerCount">--</span>
         </button>
-        <a class="nav-download-btn" href="https://github.com/ormanabi/doruq-launcher/releases/latest/download/DoruqLauncher-Kurulum.exe">
+
+        <select id="webLangSelect" class="web-lang-select" aria-label="Language">
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="ru">RU</option>
+          <option value="az">AZ</option>
+        </select>
+
+        <a class="nav-download-btn" id="navDownloadBtn" data-w18n="navDownload" href="https://github.com/ormanabi/doruq-launcher/releases/latest/download/DoruqLauncher-Kurulum.exe">
           İndir
         </a>
       </div>
@@ -59,25 +68,24 @@
         <div class="hero-copy">
           <div class="version-pill">
             <span class="pill-dot"></span>
-            <span id="releaseVersionLabel">v2.1.0</span>
+            <span id="releaseVersionLabel">v2.2.0</span>
             <span class="sep">•</span>
-            <span>Windows 10 / 11 (x64)</span>
+            <span>Windows &amp; Android</span>
             <span class="sep">•</span>
             <span>Minecraft 1.21.11</span>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title" id="heroTitleHtml">
             DoruqMC için<br />
             <span>özel başlatıcı.</span>
           </h1>
 
-          <p class="hero-desc">
-            Tek tıkla doğrudan <strong>Oyna.doruqmc.site</strong> sunucusuna bağlanır.
-            Java 21, performans modları, yerleşik Modrinth mağazası ve oyun içi
-            <code>Ş</code> ayar menüsü kurulu gelir.
+          <p class="hero-desc" data-w18n="heroDesc">
+            Tek tıkla doğrudan Oyna.doruqmc.site sunucusuna bağlanır. Çoklu dil desteği, otomatik sistem dili algılama, Modrinth mağazası ve oyun içi Ş ayar menüsü ile Windows ve Android üzerinde çalışır.
           </p>
 
           <div class="hero-cta-row">
+            <!-- Windows Setup .EXE -->
             <a
               class="btn-white"
               id="mainDownloadBtn"
@@ -87,24 +95,35 @@
                 <path d="M3 4.4L8.8 3.6V9.4H3V4.4ZM9.8 3.45L17 2.4V9.4H9.8V3.45ZM3 10.4H8.8V16.2L3 15.4V10.4ZM9.8 10.4H17V17.4L9.8 16.35V10.4Z" fill="currentColor"/>
               </svg>
               <div class="btn-text-col">
-                <span class="btn-main-label">Windows İçin İndir</span>
-                <span class="btn-sub-label" id="releaseSizeLabel">Kurulum Sihirbazı (.exe) • 87.3 MB</span>
+                <span class="btn-main-label" data-w18n="dlWinMain">Windows İçin İndir</span>
+                <span class="btn-sub-label" id="releaseSizeLabel">Kurulum (.exe) • 87.2 MB</span>
               </div>
             </a>
 
-            <button class="btn-glass" id="heroCopyIp">
-              <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <rect x="6" y="6" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M4 11.8H3.4C2.63 11.8 2 11.17 2 10.4V3.4C2 2.63 2.63 2 3.4 2H10.4C11.17 2 11.8 2.63 11.8 3.4V4" stroke="currentColor" stroke-width="1.4"/>
+            <!-- Android Mobile .APK -->
+            <a
+              class="btn-apk"
+              id="apkDownloadBtn"
+              href="https://github.com/ormanabi/doruq-launcher/releases/latest/download/DoruqLauncher-Android.apk"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 18C6 18.55 6.45 19 7 19H8V22.5C8 23.05 8.45 23.5 9 23.5C9.55 23.5 10 23.05 10 22.5V19H14V22.5C14 23.05 14.45 23.5 15 23.5C15.55 23.5 16 23.05 16 22.5V19H17C17.55 19 18 18.55 18 18V9H6V18ZM3.5 9C2.95 9 2.5 9.45 2.5 10V16C2.5 16.55 2.95 17 3.5 17C4.05 17 4.5 16.55 4.5 16V10C4.5 9.45 4.05 9 3.5 9ZM20.5 9C19.95 9 19.5 9.45 19.5 10V16C19.5 16.55 19.95 17 20.5 17C21.05 17 21.5 16.55 21.5 16V10C21.5 9.45 21.05 9 20.5 9ZM15.53 3.16L16.83 1.86C17.03 1.66 17.03 1.35 16.83 1.15C16.63 0.95 16.32 0.95 16.12 1.15L14.64 2.63C13.85 2.23 12.95 2 12 2C11.05 2 10.15 2.23 9.36 2.63L7.88 1.15C7.68 0.95 7.37 0.95 7.17 1.15C6.97 1.35 6.97 1.66 7.17 1.86L8.47 3.16C6.97 4.26 6 6.01 6 8H18C18 6.01 17.03 4.26 15.53 3.16ZM10 6H9V5H10V6ZM15 6H14V5H15V6Z" fill="currentColor"/>
               </svg>
-              <span>Oyna.doruqmc.site</span>
-            </button>
+              <div class="btn-text-col">
+                <span class="btn-main-label" data-w18n="dlApkMain">Android İçin İndir</span>
+                <span class="btn-sub-label" id="apkSizeLabel">Mobil (.apk) • Android 8.0+</span>
+              </div>
+            </a>
           </div>
 
           <div class="hero-meta">
-            <span id="downloadCountBadge">Ücretsiz &amp; Tek Tık Kurulum</span>
+            <button class="inline-ip-btn" id="heroCopyIp">
+              <span>IP: Oyna.doruqmc.site</span>
+            </button>
             <span class="sep">•</span>
-            <a href="https://github.com/ormanabi/doruq-launcher/releases/latest" target="_blank" rel="noopener">Sürüm Notları ↗</a>
+            <span id="downloadCountBadge">TR / EN / DE / RU / AZ</span>
+            <span class="sep">•</span>
+            <a href="https://github.com/ormanabi/doruq-launcher/releases/latest" target="_blank" rel="noopener" data-w18n="releaseNotesLink">Sürüm Notları ↗</a>
           </div>
         </div>
 
@@ -115,7 +134,7 @@
               <div class="mock-brand">
                 <span class="mock-d">D</span>
                 <span>DORUQ LAUNCHER</span>
-                <span class="mock-ver">v2.1.0</span>
+                <span class="mock-ver">v2.2.0 • TR/EN/DE/RU/AZ</span>
               </div>
               <div class="mock-dots">
                 <span></span><span></span><span></span>
@@ -124,31 +143,30 @@
 
             <div class="mock-body">
               <div class="mock-sidebar">
-                <button class="mock-nav active" data-preview="server">Ana Sayfa</button>
-                <button class="mock-nav" data-preview="perf">Oyun Ayarları (Ş)</button>
-                <button class="mock-nav" data-preview="mods">Modrinth &amp; Paket</button>
+                <button class="mock-nav active" data-preview="server" data-w18n="mockTabHome">Ana Sayfa</button>
+                <button class="mock-nav" data-preview="perf" data-w18n="mockTabPerf">Oyun Ayarları (Ş)</button>
+                <button class="mock-nav" data-preview="mods" data-w18n="mockTabMods">Modrinth &amp; Paket</button>
 
                 <div class="mock-user">
                   <img id="mockUserAvatar" alt="Oyuncu" />
                   <div>
                     <div class="mock-user-name" id="mockUserName">DoruqOyuncu</div>
-                    <div class="mock-user-sub">GİRİŞ YAPILDI</div>
+                    <div class="mock-user-sub">1.21.11</div>
                   </div>
                 </div>
               </div>
 
               <div class="mock-content">
-                <!-- Preview Pane 1: Server -->
                 <div class="mock-pane active" id="preview-server">
                   <div class="mock-hero-box">
                     <div class="mock-status-chip">
                       <span class="live-dot" id="mockStatusDot"></span>
-                      <span id="mockStatusText">SUNUCU KONTROL EDİLİYOR</span>
+                      <span id="mockStatusText">OYNA.DORUQMC.SITE</span>
                     </div>
                     <div class="mock-server-row">
                       <img id="mockServerIcon" class="mock-srv-icon" alt="DoruqMC" />
                       <div>
-                        <div class="mock-eyebrow">MINECRAFT 1.21.11</div>
+                        <div class="mock-eyebrow">WINDOWS &amp; ANDROID</div>
                         <div class="mock-srv-title">DORUQ MC</div>
                         <div class="mock-srv-sub" id="mockServerMotd">Oyna.doruqmc.site</div>
                       </div>
@@ -157,21 +175,20 @@
 
                   <div class="mock-stats">
                     <div class="mock-stat-card">
-                      <span class="mock-stat-lbl">AKTİF OYUNCULAR</span>
+                      <span class="mock-stat-lbl" data-w18n="mockPlayersLbl">AKTİF OYUNCULAR</span>
                       <strong id="mockPlayersVal">-- / --</strong>
                       <div class="mock-heads" id="mockPlayerHeads"></div>
                     </div>
                     <div class="mock-stat-card">
-                      <span class="mock-stat-lbl">OYUN İÇİ MENÜ</span>
-                      <strong>Ş Tuşu</strong>
-                      <small>Hava durumu, mesafe, FPS</small>
+                      <span class="mock-stat-lbl" data-w18n="mockPlatformsLbl">PLATFORMLAR</span>
+                      <strong>EXE &amp; APK</strong>
+                      <small>5 Dil • Otomatik Algılama</small>
                     </div>
                   </div>
                 </div>
 
-                <!-- Preview Pane 2: In-game Ş Settings -->
                 <div class="mock-pane" id="preview-perf">
-                  <div class="mock-pane-title">Oyun Ayarları — <code>Ş</code> Menüsü ile Eşit</div>
+                  <div class="mock-pane-title">Oyun Ayarları — <code>Ş</code></div>
                   <div class="mock-setting-list">
                     <div class="mock-setting-item">
                       <span>Hava durumunu kapat <small>(Yağmur / kar / ses)</small></span>
@@ -190,13 +207,12 @@
                       <span class="mock-pill-val">8 / 5 chunk</span>
                     </div>
                     <div class="mock-setting-item">
-                      <span>FPS sınırı &amp; VSync</span>
-                      <span class="mock-pill-val">Sınırsız</span>
+                      <span>Çoklu Dil &amp; Sistem Dili Algılama</span>
+                      <span class="mock-pill-val">TR•EN•DE•RU•AZ</span>
                     </div>
                   </div>
                 </div>
 
-                <!-- Preview Pane 3: Mods & Packs -->
                 <div class="mock-pane" id="preview-mods">
                   <div class="mock-pane-title">Hazır Kurulu Modlar &amp; Resource Pack</div>
                   <div class="mock-setting-list">
@@ -217,15 +233,15 @@
                       <span class="mock-pill-val">Otomatik Aktif</span>
                     </div>
                     <div class="mock-setting-item">
-                      <span>Modrinth Mağazası <small>(1.21.11)</small></span>
-                      <span class="mock-pill-val">Tek Tık Kur</span>
+                      <span>Modrinth Mağazası <small>(PC &amp; Mobil)</small></span>
+                      <span class="mock-pill-val">1.21.11</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="mock-dock">
                   <div class="mock-prog-col">
-                    <div class="mock-prog-lbl">HAZIR • OYNA.DORUQMC.SITE</div>
+                    <div class="mock-prog-lbl">OYNA.DORUQMC.SITE</div>
                     <div class="mock-prog-bar"><span></span></div>
                   </div>
                   <a class="mock-play-btn" href="https://github.com/ormanabi/doruq-launcher/releases/latest/download/DoruqLauncher-Kurulum.exe">OYNA</a>
@@ -233,7 +249,7 @@
               </div>
             </div>
           </div>
-          <div class="preview-caption">Önizleme sekmelerine tıklayarak başlatıcı yapısını inceleyebilirsin.</div>
+          <div class="preview-caption" data-w18n="previewCaption">Önizleme sekmelerine tıklayarak başlatıcı yapısını inceleyebilirsin.</div>
         </div>
       </div>
     </section>
@@ -242,9 +258,9 @@
     <section class="section" id="ozellikler">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">ÖZELLİKLER</span>
-          <h2>Sade arayüz, doğrudan bağlantı.</h2>
-          <p>Gereksiz menüler olmadan sadece sunucuya girmek ve akıcı oynamak için tasarlandı.</p>
+          <span class="eyebrow" data-w18n="featEyebrow">ÖZELLİKLER</span>
+          <h2 data-w18n="featTitle">Bilgisayar ve mobilde tek ekosistem.</h2>
+          <p data-w18n="featSub">Windows kurulum sihirbazı (.exe) ve Android uygulaması (.apk) ile istediğin cihazdan bağlan.</p>
         </div>
 
         <div class="bento-grid">
@@ -252,32 +268,32 @@
             <div class="bento-icon">
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <h3>Doğrudan Sunucu Girişi</h3>
-            <p>Başlatıcı doğrudan <strong>Oyna.doruqmc.site</strong> adresine bağlanır. Sürüm seçme, IP yazma veya vanilla menülerle uğraşmazsın.</p>
+            <h3 data-w18n="f1Title">Windows (.exe) &amp; Android (.apk)</h3>
+            <p data-w18n="f1Desc">PC'de doğrudan Oyna.doruqmc.site sunucusuna bağlanır; Android APK sürümünde ise tek dokunuşla Java 1.21.11 mobil çalışma ortamını kurup sunucuya geçiş sağlar.</p>
+          </article>
+
+          <article class="bento-box">
+            <div class="bento-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 9H20.4M3.6 15H20.4M12 3C14.5 5.6 15.8 8.7 15.8 12C15.8 15.3 14.5 18.4 12 21C9.5 18.4 8.2 15.3 8.2 12C8.2 8.7 9.5 5.6 12 3Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <h3 data-w18n="f2Title">Çoklu Dil &amp; Otomatik Sistem Dili</h3>
+            <p data-w18n="f2Desc">Türkçe, İngilizce, Almanca, Rusça ve Azerbaycan dil seçenekleriyle çalışır. Kurulumda dil seçilmezse cihazın sistem dilini otomatik algılar.</p>
           </article>
 
           <article class="bento-box">
             <div class="bento-icon">
               <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 10H16M8 14H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             </div>
-            <h3>Oyun İçi <code>Ş</code> Menüsü</h3>
-            <p>Oyundayken <code>Ş</code> tuşuna basarak hava durumunu, bulutları, yaprak saydamlığını, parçacıkları, görüş mesafesini ve gece görüşünü anında yönet.</p>
+            <h3 data-w18n="f3Title">Oyun İçi Ş Menüsü</h3>
+            <p data-w18n="f3Desc">Oyundayken Ş tuşuyla hava durumunu, bulutları, yaprak saydamlığını, parçacıkları, görüş mesafesini ve gece görüşünü anında değiştir.</p>
           </article>
 
           <article class="bento-box">
             <div class="bento-icon">
               <svg viewBox="0 0 24 24" fill="none"><path d="M4 7H20L18.6 19H5.4L4 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7V5.5C9 4.12 10.12 3 11.5 3H12.5C13.88 3 15 4.12 15 5.5V7" stroke="currentColor" stroke-width="1.7"/></svg>
             </div>
-            <h3>Modrinth &amp; Otomatik Paketler</h3>
-            <p>Launcher içinden 1.21.11 uyumlu Fabric modlarını ve resource packleri arayıp kurabilirsin. İndirilen kaynak paketleri oyunda otomatik seçili başlar.</p>
-          </article>
-
-          <article class="bento-box">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13H12L11 22L19.5 11H12L13 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            </div>
-            <h3>Otomatik Java 21 Kurulumu</h3>
-            <p>Bilgisayarında Java kurulu olmasa bile uyumlu taşınabilir Java 21 LTS çalışma ortamını kendi klasörüne otomatik indirir ve çalıştırır.</p>
+            <h3 data-w18n="f4Title">Modrinth &amp; Otomatik Paketler</h3>
+            <p data-w18n="f4Desc">1.21.11 uyumlu modları ve resource packleri uygulama içinden indir. İndirilen kaynak paketleri oyuna girerken otomatik seçili başlar.</p>
           </article>
         </div>
       </div>
@@ -287,27 +303,27 @@
     <section class="section section-alt" id="icerik">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">HAZIR İÇERİK • MINECRAFT 1.21.11</span>
-          <h2>Kurulu gelen mod ve paketler.</h2>
-          <p>Tüm modlar ilk açılışta otomatik doğrulanır; istediğini başlatıcıdan açıp kapatabilirsin.</p>
+          <span class="eyebrow">MINECRAFT 1.21.11</span>
+          <h2 data-w18n="modsSecTitle">Kurulu gelen mod ve paketler.</h2>
+          <p data-w18n="modsSecSub">Tüm modlar ilk açılışta otomatik doğrulanır; istediğini başlatıcıdan açıp kapatabilirsin.</p>
         </div>
 
         <div class="mod-chips-wrap">
-          <div class="mod-chip"><strong>Sodium</strong><span>Render Motoru</span></div>
-          <div class="mod-chip"><strong>Sodium Extra</strong><span>Detay &amp; Animasyon</span></div>
-          <div class="mod-chip"><strong>Reese's Sodium Options</strong><span>Video Arayüzü</span></div>
-          <div class="mod-chip"><strong>Lithium</strong><span>Fizik &amp; Tick</span></div>
-          <div class="mod-chip"><strong>EntityCulling</strong><span>Görünmez Varlık Eleme</span></div>
-          <div class="mod-chip"><strong>ImmediatelyFast</strong><span>GPU Çizim</span></div>
-          <div class="mod-chip"><strong>FerriteCore</strong><span>Düşük Bellek</span></div>
-          <div class="mod-chip"><strong>MoreCulling</strong><span>Yaprak &amp; Yüzey Eleme</span></div>
-          <div class="mod-chip"><strong>Krypton</strong><span>Ağ &amp; Paket</span></div>
-          <div class="mod-chip"><strong>AppleSkin</strong><span>Açlık &amp; Doygunluk</span></div>
-          <div class="mod-chip"><strong>NotEnoughAnimations</strong><span>Karakter Animasyonu</span></div>
-          <div class="mod-chip"><strong>Entity Model Features</strong><span>Özel Modeller</span></div>
-          <div class="mod-chip"><strong>Entity Texture Features</strong><span>Özel Dokular</span></div>
-          <div class="mod-chip"><strong>Xaero's Minimap</strong><span>Mini Harita</span></div>
-          <div class="mod-chip"><strong>PvP Crosshair</strong><span>Otomatik Aktif Paket</span></div>
+          <div class="mod-chip"><strong>Sodium</strong><span>Render</span></div>
+          <div class="mod-chip"><strong>Sodium Extra</strong><span>Animations &amp; Weather</span></div>
+          <div class="mod-chip"><strong>Reese's Sodium Options</strong><span>Video UI</span></div>
+          <div class="mod-chip"><strong>Lithium</strong><span>Physics &amp; Tick</span></div>
+          <div class="mod-chip"><strong>EntityCulling</strong><span>Entity Culling</span></div>
+          <div class="mod-chip"><strong>ImmediatelyFast</strong><span>GPU Batching</span></div>
+          <div class="mod-chip"><strong>FerriteCore</strong><span>Memory</span></div>
+          <div class="mod-chip"><strong>MoreCulling</strong><span>Block &amp; Leaf Culling</span></div>
+          <div class="mod-chip"><strong>Krypton</strong><span>Networking</span></div>
+          <div class="mod-chip"><strong>AppleSkin</strong><span>Food &amp; Saturation</span></div>
+          <div class="mod-chip"><strong>NotEnoughAnimations</strong><span>Animations</span></div>
+          <div class="mod-chip"><strong>Entity Model Features</strong><span>CEM Models</span></div>
+          <div class="mod-chip"><strong>Entity Texture Features</strong><span>Custom Textures</span></div>
+          <div class="mod-chip"><strong>Xaero's Minimap</strong><span>Minimap</span></div>
+          <div class="mod-chip"><strong>PvP Crosshair</strong><span>Auto-Active Pack</span></div>
         </div>
       </div>
     </section>
@@ -316,36 +332,28 @@
     <section class="section" id="kurulum">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">KURULUM REHBERİ</span>
-          <h2>Üç adımda oyuna gir.</h2>
+          <span class="eyebrow" data-w18n="setupEyebrow">KURULUM REHBERİ</span>
+          <h2 data-w18n="setupTitle">Windows ve Android kurulumu.</h2>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
-            <span class="step-num">01</span>
-            <h3>Kurulum Sihirbazını Çalıştır</h3>
-            <p><code>DoruqLauncher-Kurulum.exe</code> dosyasını indirip aç. Windows SmartScreen uyarısı görünürse <strong>Ek bilgi → Yine de çalıştır</strong> seçeneğine tıkla.</p>
+            <span class="step-num">WINDOWS (.EXE)</span>
+            <h3 data-w18n="s1Title">Kurulum Sihirbazını Çalıştır</h3>
+            <p data-w18n="s1Desc">DoruqLauncher-Kurulum.exe dosyasını indirip aç, dilini seç (veya sistem dilinde devam et). Windows SmartScreen çıkarsa Ek bilgi → Yine de çalıştır seçeneğine tıkla.</p>
           </div>
 
           <div class="step-card">
-            <span class="step-num">02</span>
-            <h3>Kullanıcı Adını Yaz</h3>
-            <p>Masaüstüne eklenen <strong>Doruq Launcher</strong> kısayolunu aç ve sunucuda kullanacağın oyuncu adını gir.</p>
+            <span class="step-num">ANDROID (.APK)</span>
+            <h3 data-w18n="s2Title">APK Dosyasını Telefona Kur</h3>
+            <p data-w18n="s2Desc">DoruqLauncher-Android.apk dosyasını telefonuna indirip yükle. Uygulama içinden tek dokunuşla Java 1.21.11 mobil motorunu kurup sunucuya bağlanabilirsin.</p>
           </div>
 
           <div class="step-card">
-            <span class="step-num">03</span>
-            <h3>Oyna'ya Tıkla</h3>
-            <p>Java 21, Minecraft 1.21.11 ve seçili modlar otomatik hazırlanır; oyun doğrudan <strong>Oyna.doruqmc.site</strong> sunucusunda açılır.</p>
+            <span class="step-num">OYNA.DORUQMC.SITE</span>
+            <h3 data-w18n="s3Title">Kullanıcı Adınla Giriş Yap</h3>
+            <p data-w18n="s3Desc">Kullanıcı adını yaz ve Oyna butonuna tıkla. Java 21, modlar ve kaynak paketleri otomatik hazırlanarak sunucuya bağlanır.</p>
           </div>
-        </div>
-
-        <div class="checksum-bar">
-          <div class="checksum-info">
-            <span class="checksum-label">SHA-256 DOĞRULAMA ÖZETİ (DoruqLauncher-Kurulum.exe)</span>
-            <code id="sha256Value">5eca6fde8ce0efa86eebd88dec0f84895c84c6e2e4e260a6b5852a84fe31cf9a</code>
-          </div>
-          <button class="small-copy-btn" id="btnCopySha">Kopyala</button>
         </div>
       </div>
     </section>
@@ -354,29 +362,24 @@
     <section class="section section-alt" id="sss">
       <div class="container narrow">
         <div class="section-head">
-          <span class="eyebrow">SIKÇA SORULAN SORULAR</span>
-          <h2>Merak edilenler.</h2>
+          <span class="eyebrow" data-w18n="faqEyebrow">SIKÇA SORULAN SORULAR</span>
+          <h2 data-w18n="faqTitle">Merak edilenler.</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Bilgisayarımda Java veya Minecraft yüklü olması gerekiyor mu?</summary>
-            <p>Hayır. Doruq Launcher ihtiyaç duyulan Java 21 çalışma ortamını, Minecraft 1.21.11 dosyalarını ve modları kendi dizinine otomatik indirip kurar.</p>
+            <summary data-w18n="q1">Dil seçimini kurulumdan sonra değiştirebilir miyim?</summary>
+            <p data-w18n="a1">Evet. Kurulumda veya ilk açılışta dil seçmezsen sistem dilin otomatik algılanır. Daha sonra üst çubuktaki dil seçicisinden veya Ayarlar sekmesinden istediğin an değiştirebilirsin.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Oyun içi ayar menüsünü nasıl açarım?</summary>
-            <p>Sunucudayken klavyeden <code>Ş</code> tuşuna basarak (veya <code>ESC</code> menüsünün sol üstündeki <strong>Ayarlar (Ş)</strong> butonuyla) hava durumu, görüş mesafesi, yapraklar, bulutlar ve gece görüşü ayarlarını anında değiştirebilirsin.</p>
+            <summary data-w18n="q2">Android APK sürümü nasıl çalışır?</summary>
+            <p data-w18n="a2">DoruqLauncher-Android.apk telefonunda canlı sunucu durumunu, Modrinth 1.21.11 içeriklerini ve hesap bilgilerini yönetir; cihazında Java 1.21.11 mobil motoru kurulu değilse tek dokunuşla indirip Oyna.doruqmc.site adresine bağlanmanı sağlar.</p>
           </details>
 
           <details class="faq-item">
-            <summary>Kendi modumu veya resource packimi ekleyebilir miyim?</summary>
-            <p>Evet. Başlatıcı içindeki <strong>Modrinth</strong> sekmesinden 1.21.11 uyumlu mod ve paketleri tek tıkla indirebilir ya da <strong>Modlar &amp; Paketler</strong> sekmesinden klasörü açarak kendi dosyalarını ekleyebilirsin.</p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Windows koruması (SmartScreen) uyarısı çıkarsa ne yapmalıyım?</summary>
-            <p>Bağımsız masaüstü başlatıcılarında Windows ilk çalıştırmada doğrulama ekranı gösterebilir. Penceredeki <strong>Ek bilgi</strong> bağlantısına tıklayıp <strong>Yine de çalıştır</strong> diyerek kuruluma devam edebilirsin.</p>
+            <summary data-w18n="q3">Bilgisayarda Java yüklü olması gerekiyor mu?</summary>
+            <p data-w18n="a3">Hayır. Windows başlatıcısı uyumlu taşınabilir Java 21 LTS çalışma ortamını, Minecraft 1.21.11 dosyalarını ve modları otomatik indirip kurar.</p>
           </details>
         </div>
       </div>
@@ -387,11 +390,11 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="brand-name">DORUQ LAUNCHER</span>
-        <span class="footer-copy">Oyna.doruqmc.site • Minecraft 1.21.11</span>
+        <span class="footer-copy">Windows (.exe) • Android (.apk) • Oyna.doruqmc.site</span>
       </div>
       <div class="footer-links">
         <a href="https://doruqmc.site" target="_blank" rel="noopener">doruqmc.site</a>
-        <a href="https://github.com/ormanabi/doruq-launcher/releases/latest" target="_blank" rel="noopener">İndirmeler</a>
+        <a href="https://github.com/ormanabi/doruq-launcher/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
       </div>
     </div>
   </footer>
